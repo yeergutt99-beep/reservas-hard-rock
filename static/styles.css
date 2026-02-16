@@ -1,0 +1,85 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #222;
+}
+header {
+  background: #111;
+  color: #fff;
+  padding: 1rem;
+}
+main {
+  max-width: 1100px;
+  margin: 1rem auto;
+  padding: 0 1rem 2rem;
+}
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,.08);
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin-bottom: .8rem;
+}
+input, select, textarea, button {
+  padding: .55rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  background: #b22222;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+button:hover { background: #8f1b1b; }
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.hidden { display: none; }
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffdf5d;
+  color: #111;
+  border-left: 6px solid #c65d00;
+  padding: .8rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: .5rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead {
+  background: #efefef;
+}
+@media (max-width: 850px) {
+  table, thead, tbody, tr, td, th {
+    display: block;
+  }
+  thead { display: none; }
+  tr {
+    border: 1px solid #ddd;
+    margin-bottom: .8rem;
+  }
+}

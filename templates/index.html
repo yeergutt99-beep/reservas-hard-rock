@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hard Rock Ushuaia | Reservas</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Hard Rock Ushuaia - Gestión de Reservas</h1>
+  </header>
+
+  <main>
+    <section id="auth-card" class="card">
+      <h2>Iniciar sesión</h2>
+      <form id="login-form">
+        <label>Usuario <input type="text" name="username" required /></label>
+        <label>Contraseña <input type="password" name="password" required /></label>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <details>
+        <summary>Primer uso: crear administrador</summary>
+        <form id="bootstrap-form">
+          <label>Usuario admin <input type="text" name="username" required /></label>
+          <label>Contraseña admin <input type="password" name="password" required minlength="6" /></label>
+          <button type="submit">Crear administrador inicial</button>
+        </form>
+      </details>
+      <p id="auth-message"></p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="card">
+        <h2>Panel</h2>
+        <p id="welcome"></p>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+
+      <div id="alert-banner" class="banner hidden">
+        ⚠️ Alerta: hay una reserva con más de 15 personas.
+      </div>
+
+      <section class="card">
+        <h2>Filtrar reservas</h2>
+        <div class="row">
+          <label>
+            Vista
+            <select id="view-filter">
+              <option value="day">Día</option>
+              <option value="month">Mes</option>
+              <option value="year">Año</option>
+            </select>
+          </label>
+          <label>
+            Fecha de referencia
+            <input id="reference-date" type="date" />
+          </label>
+          <button id="refresh-reservations">Actualizar</button>
+        </div>
+      </section>
+
+      <section class="card" id="reservation-card">
+        <h2>Nueva / Editar reserva</h2>
+        <form id="reservation-form">
+          <input type="hidden" name="id" />
+          <label>Nombre* <input type="text" name="name" required /></label>
+          <label>Fecha* <input type="date" name="date" required /></label>
+          <label>Cantidad de personas* <input type="number" name="party_size" min="1" required /></label>
+          <label>Hora <input type="time" name="time" /></label>
+          <label>Contacto <input type="text" name="contact" /></label>
+          <label>Observaciones <textarea name="observations" rows="3"></textarea></label>
+          <button type="submit" id="save-reservation">Guardar</button>
+          <button type="button" id="cancel-edit" class="hidden">Cancelar edición</button>
+        </form>
+        <p id="reservation-message"></p>
+      </section>
+
+      <section class="card">
+        <h2>Lista de reservas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Nombre</th>
+              <th>Personas</th>
+              <th>Contacto</th>
+              <th>Observaciones</th>
+              <th>Creada por</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="reservations-body"></tbody>
+        </table>
+      </section>
+
+      <section class="card" id="users-card">
+        <h2>Usuarios y permisos</h2>
+        <form id="user-form">
+          <label>Usuario <input type="text" name="username" required /></label>
+          <label>Contraseña <input type="password" name="password" required minlength="6" /></label>
+          <fieldset>
+            <legend>Permisos</legend>
+            <label><input type="checkbox" name="permissions" value="view" checked /> Ver</label>
+            <label><input type="checkbox" name="permissions" value="create" /> Crear</label>
+            <label><input type="checkbox" name="permissions" value="edit" /> Editar</label>
+            <label><input type="checkbox" name="permissions" value="manage_users" /> Gestionar usuarios</label>
+          </fieldset>
+          <button type="submit">Crear usuario</button>
+        </form>
+        <ul id="users-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
